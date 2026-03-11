@@ -1,0 +1,188 @@
+/* Contenedor principal */
+.author-form-container {
+  padding: 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Mensaje de error */
+.form-error-message {
+  background-color: #fdecea;
+  color: #d32f2f;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeIn 0.3s ease-in-out;
+  
+  .error-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    mat-icon {
+      color: #d32f2f;
+    }
+  }
+}
+
+/* Título */
+.form-title-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  
+  h1 {
+    margin: 0;
+    color: #3f51b5;
+    font-size: 1.75rem;
+    font-weight: 500;
+  }
+  
+  mat-icon {
+    color: #3f51b5;
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+/* Formulario */
+.author-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Campos */
+.form-field {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  
+  mat-icon[matPrefix] {
+    margin-right: 0.5rem;
+    color: rgba(0, 0, 0, 0.54);
+  }
+}
+
+/* Nota */
+.form-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #666;
+  font-size: 0.875rem;
+  margin: 1rem 0;
+  
+  mat-icon {
+    font-size: 1.125rem;
+    color: #3f51b5;
+  }
+}
+
+/* Botones */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1.5rem;
+    height: 3rem;
+    font-weight: 500;
+    
+    mat-icon {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+/* Spinner */
+mat-spinner {
+  display: inline-block;
+  margin-left: 8px;
+  
+  circle {
+    stroke: white;
+  }
+}
+
+/* Mensajes de error */
+mat-error {
+  color: #f44336;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: block;
+  animation: fadeIn 0.3s ease-in-out;
+  
+  strong {
+    font-weight: 600;
+  }
+}
+
+/* Campos inválidos */
+.mat-form-field-invalid {
+  .mat-form-field-label {
+    color: #f44336 !important;
+  }
+  
+  .mat-form-field-outline {
+    border-color: #f44336 !important;
+  }
+  
+  .mat-form-field-outline-thick {
+    border-width: 2px;
+  }
+  
+  mat-icon {
+    color: #f44336 !important;
+  }
+  
+  mat-hint {
+    color: #f44336 !important;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-3px); }
+  40%, 80% { transform: translateX(3px); }
+}
+
+.mat-form-field-invalid {
+  animation: shakeError 0.5s ease-in-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .author-form-container {
+    padding: 1rem;
+  }
+  
+  .author-form {
+    padding: 1.5rem;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+    
+    button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

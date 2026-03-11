@@ -1,0 +1,751 @@
+// =============================================================================
+// VARIABLES GLOBALES
+// =============================================================================
+
+// Colores principales
+$primary-color: #3f51b5;
+$primary-dark: #303f9f;
+$primary-light: #c5cae9;
+$text-primary: #212121;
+$text-secondary: #757575;
+$divider-color: #BDBDBD;
+$background: #f5f5f5;
+$surface: #ffffff;
+
+// Colores de estado
+$success-color: #4caf50;
+$danger-color: #f44336;
+$info-color: #2196f3;
+
+// Puntos de interrupción (breakpoints)
+$breakpoint-small-mobile: 480px;
+$breakpoint-mobile: 768px;
+$breakpoint-tablet: 820px; // iPad Air
+$breakpoint-lg-tablet: 900px; // Asus Zenbook Fold
+$breakpoint-desktop: 1024px;
+
+// Definimos variables para los cálculos (para evitar errores en media queries)
+$breakpoint-lg-tablet-minus-1: $breakpoint-lg-tablet - 1;
+$breakpoint-mobile-minus-1: $breakpoint-mobile - 1;
+
+// =============================================================================
+// ESTILOS GENERALES DEL CONTENEDOR
+// =============================================================================
+
+.container {
+  padding: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: $background;
+  min-height: 100vh;
+  
+  // Para tabletas medianas (iPad Air, Surface Pro 7)
+  @media (max-width: $breakpoint-tablet) {
+    padding: 14px;
+    max-width: 100%;
+  }
+  
+  // Para tablets más pequeñas
+  @media (max-width: $breakpoint-mobile) {
+    padding: 12px;
+  }
+  
+  // Para móviles pequeños
+  @media (max-width: $breakpoint-small-mobile) {
+    padding: 8px;
+  }
+}
+
+// =============================================================================
+// ESTILOS DE ALERTAS/MENSAJES TEMPORALES
+// =============================================================================
+
+.custom-alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.3s ease-in-out;
+  background-color: #e3f2fd; // Color por defecto (info)
+
+  // Variantes de alerta
+  &.success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-left: 4px solid #2e7d32;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  &.danger {
+    background-color: #ffebee;
+    color: #c62828;
+    border-left: 4px solid #c62828;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  &.info {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    border-left: 4px solid #1565c0;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  // Contenido de la alerta
+  .alert-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .alert-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+
+    .alert-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+
+  // Botón de cerrar
+  .close-btn {
+    margin-left: 8px;
+    color: inherit;
+
+    &:hover {
+      opacity: 0.8;
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+  }
+  
+  // Ajustes para iPad
+  @media (max-width: $breakpoint-tablet) {
+    padding: 11px 14px;
+    margin-bottom: 18px;
+    
+    .alert-content {
+      .alert-text {
+        font-size: 13.5px;
+      }
+    }
+  }
+  
+  // Ajustes para móviles pequeños
+  @media (max-width: $breakpoint-small-mobile) {
+    padding: 10px 12px;
+    
+    .alert-content {
+      gap: 6px;
+      
+      .alert-text {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// ENCABEZADO DE LA TABLA (Título, búsqueda y botón)
+// =============================================================================
+
+.table-header {
+  margin-bottom: 24px;
+
+  // Ajuste para tabletas
+  @media (max-width: $breakpoint-tablet) {
+    margin-bottom: 20px;
+  }
+
+  // Contenedor principal del encabezado
+  .header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    // Para tablets grandes (Asus Zenbook Fold)
+    @media (min-width: $breakpoint-lg-tablet) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    // Para dispositivos móviles
+    @media (max-width: $breakpoint-mobile-minus-1) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  // Contenedor del título e ícono
+  .title-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    justify-content: center;
+    flex-shrink: 0;
+
+    // Ícono del título
+    .title-icon {
+      color: $primary-color;
+      font-size: 28px;
+      flex-shrink: 0;
+      
+      // Ajuste para tablets
+      @media (max-width: $breakpoint-tablet) {
+        font-size: 26px;
+      }
+    }
+
+    // Texto del título
+    .table-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: $primary-color;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      
+      // Para tablets medianas
+      @media (max-width: $breakpoint-tablet) {
+        font-size: 1.35rem;
+      }
+      
+      // Para tablets pequeñas
+      @media (max-width: $breakpoint-mobile) {
+        font-size: 1.3rem;
+      }
+      
+      // Para móviles pequeños
+      @media (max-width: $breakpoint-small-mobile) {
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  // Contenedor de acciones (buscador y botón)
+  .actions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+
+    // Para tablets grandes (Asus Zenbook Fold)
+    @media (min-width: $breakpoint-lg-tablet) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      width: auto;
+      flex: 1;
+      min-width: 0;
+    }
+
+    // Para dispositivos móviles
+    @media (max-width: $breakpoint-mobile-minus-1) {
+      flex-direction: column;
+    }
+  }
+
+  // Barra de búsqueda
+  .search-field {
+    width: 100%;
+
+    // Para tablets grandes (Asus Zenbook Fold)
+    @media (min-width: $breakpoint-lg-tablet) {
+      width: 300px;
+      min-width: 250px;
+      margin-right: 12px;
+    }
+
+    // Para pantallas más grandes
+    @media (min-width: 1100px) {
+      width: 400px;
+    }
+    
+    // Ajustes internos para tablets
+    @media (max-width: $breakpoint-tablet) {
+      .mat-mdc-form-field-infix {
+        min-height: 36px;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+      }
+      
+      .mat-mdc-input-element {
+        font-size: 14px;
+        height: 22px;
+      }
+    }
+  }
+
+  // Botón "Agregar Género"
+  .add-button {
+    white-space: nowrap;
+    background-color: $primary-color;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    font-weight: 500;
+    width: auto;
+
+    // Efecto hover
+    &:hover {
+      background-color: darken($primary-color, 10%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    // Efecto active
+    &:active {
+      transform: translateY(0);
+    }
+
+    // Texto del botón
+    .button-text {
+      margin-left: 4px;
+      color: white;
+
+      // Ocultar texto en móviles muy pequeños
+      @media (max-width: 400px) {
+        display: none;
+      }
+    }
+
+    // Ícono del botón
+    mat-icon {
+      margin-right: 0;
+      color: white;
+    }
+  }
+}
+
+// =============================================================================
+// ESTILOS DE LA TABLA (Vista de escritorio)
+// =============================================================================
+
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  
+  // Para tablets
+  @media (max-width: $breakpoint-tablet) {
+    margin-bottom: 20px;
+  }
+}
+
+.table-container {
+  width: 100%;
+  overflow: hidden;
+  min-width: 600px;
+  background-color: $surface;
+
+  // Para tablets - ajustar ancho mínimo
+  @media (max-width: $breakpoint-tablet) {
+    min-width: 550px;
+  }
+
+  // Estilos de la tabla de Material
+  .mat-mdc-table {
+    width: 100%;
+
+    // Estilo cebra para las filas
+    .mdc-data-table__row:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    // Efecto hover para filas
+    .mdc-data-table__row:not(.mdc-data-table__header-row):hover {
+      background-color: #f0f0f0;
+      transition: background-color 0.2s ease;
+    }
+
+    // Estilos para celdas de encabezado
+    .mdc-data-table__header-cell {
+      font-weight: 600;
+      color: white;
+      background-color: $primary-color;
+      font-size: 14px;
+      padding: 12px 16px;
+      white-space: nowrap;
+      border-bottom: 1px solid $primary-dark;
+      
+      // Para tablets
+      @media (max-width: $breakpoint-tablet) {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      // Encabezado de columna de acciones
+      &.acciones-header {
+        text-align: center;
+        width: 120px; // Ancho fijo para columna de acciones
+      }
+    }
+
+    // Estilos para celdas normales
+    .mdc-data-table__cell {
+      padding: 12px 16px;
+      font-size: 14px;
+      color: $text-primary;
+      border-bottom: 1px solid $divider-color;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 250px;
+      
+      // Para tablets
+      @media (max-width: $breakpoint-tablet) {
+        padding: 10px 12px;
+        font-size: 13px;
+        max-width: 200px;
+      }
+
+      // Estilo para celdas de ID
+      &.id {
+        font-family: 'Roboto Mono', monospace;
+        color: $primary-color;
+        font-weight: 500;
+        max-width: 80px;
+      }
+      
+      // Columna de acciones
+      &.acciones-cell {
+        max-width: none;
+        width: 120px;
+      }
+    }
+
+    // Contenedor de botones de acción
+    .acciones-cell {
+      .botones-accion {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: nowrap;
+
+        // Botones de editar y eliminar
+        button {
+          transition: all 0.2s ease;
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          border-radius: 50%;
+          
+          // Para tablets
+          @media (max-width: $breakpoint-tablet) {
+            width: 36px;
+            height: 36px;
+          }
+
+          // Efecto hover
+          &:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+          }
+
+          // Íconos de los botones
+          mat-icon {
+            font-size: 20px;
+            
+            // Para tablets
+            @media (max-width: $breakpoint-tablet) {
+              font-size: 18px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Mensaje cuando no hay datos
+  .no-data {
+    padding: 24px;
+    text-align: center;
+    color: $text-secondary;
+    font-style: italic;
+    background-color: #f9f9f9;
+    border-bottom: 1px solid $divider-color;
+    font-size: 16px;
+    
+    // Para tablets
+    @media (max-width: $breakpoint-tablet) {
+      padding: 20px;
+      font-size: 15px;
+    }
+  }
+}
+
+// =============================================================================
+// ESTILOS PARA VISTA MÓVIL (Tarjetas)
+// =============================================================================
+
+.mobile-card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+  
+  // Para tablets
+  @media (max-width: $breakpoint-tablet) {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+}
+
+.mobile-card {
+  background: $surface;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  
+  // Para tablets
+  @media (max-width: $breakpoint-tablet) {
+    padding: 14px;
+  }
+  
+  // Contenido de la tarjeta
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+    
+    // Campos individuales de la tarjeta
+    .card-field {
+      display: flex;
+      flex-direction: column;
+      
+      // Etiqueta del campo
+      .field-label {
+        font-weight: 600;
+        font-size: 12px;
+        color: $text-secondary;
+        margin-bottom: 2px;
+      }
+      
+      // Valor del campo
+      .field-value {
+        font-size: 14px;
+        color: $text-primary;
+        
+        // Estilo para valores de ID
+        &.id {
+          font-family: 'Roboto Mono', monospace;
+          color: $primary-color;
+          font-weight: 500;
+        }
+        
+        // Estilo para descripciones largas
+        &.descripcion {
+          line-height: 1.4;
+          white-space: normal;
+          word-break: break-word;
+        }
+      }
+    }
+  }
+  
+  // Acciones de la tarjeta (botones)
+  .card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    border-top: 1px solid $divider-color;
+    padding-top: 12px;
+    
+    // Botones de action
+    button {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      
+      // Para tablets
+      @media (max-width: $breakpoint-tablet) {
+        width: 42px;
+        height: 42px;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// ANIMACIONES
+// =============================================================================
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// =============================================================================
+// MEDIA QUERIES ESPECÍFICAS PARA IPAD PRO Y SURFACE PRO 7
+// =============================================================================
+
+// iPad Pro (1024px) y Surface Pro 7 (912px) - SOLO para estos dispositivos
+@media (min-width: 912px) and (max-width: 1024px) {
+  .table-header {
+    .header-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      
+      .title-container {
+        justify-content: center;
+        text-align: center;
+        margin-bottom: 8px;
+        
+        .table-title {
+          font-size: 1.4rem;
+        }
+      }
+      
+      .actions-container {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        
+        .search-field {
+          width: 65%;
+          margin-right: 0;
+        }
+        
+        .add-button {
+          width: 32%;
+          max-width: 180px;
+        }
+      }
+    }
+  }
+}
+
+// Ajuste más específico para Surface Pro 7 en portrait
+@media (min-width: 912px) and (max-width: 912px) {
+  .table-header {
+    .header-content {
+      .actions-container {
+        .search-field {
+          width: 62%;
+        }
+        
+        .add-button {
+          width: 35%;
+        }
+      }
+    }
+  }
+}
+
+// =============================================================================
+// MEDIA QUERIES PARA DISPOSITIVOS MÓVILES
+// =============================================================================
+
+@media (max-width: $breakpoint-mobile) {
+  .table-title {
+    font-size: 1.3rem !important;
+  }
+
+  // Ajustar celdas de la tabla
+  .mat-cell,
+  .mat-header-cell {
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+
+  // Ajustar botones de acción
+  .botones-accion {
+    gap: 4px !important;
+
+    button {
+      width: 36px !important;
+      height: 36px !important;
+      line-height: 36px !important;
+
+      mat-icon {
+        font-size: 18px !important;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// MEDIA QUERIES PARA MÓVILES PEQUEÑOS
+// =============================================================================
+
+@media (max-width: $breakpoint-small-mobile) {
+  .header-content {
+    gap: 12px !important;
+  }
+  
+  .actions-container {
+    gap: 8px !important;
+  }
+  
+  .search-field {
+    width: 100% !important;
+  }
+  
+  // Ajustar tarjetas móviles
+  .mobile-card {
+    padding: 12px;
+    
+    .card-actions {
+      button {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// ESTILOS ESPECÍFICOS PARA GÉNEROS
+// =============================================================================
+
+// Estilo para la columna de descripción en vista de escritorio
+.descripcion-cell {
+  white-space: normal !important;
+  line-height: 1.4;
+  max-width: 300px !important;
+  
+  // Para tablets
+  @media (max-width: $breakpoint-tablet) {
+    max-width: 200px !important;
+  }
+}
+
+// Estilo para el badge de ID en vista móvil
+.id-badge {
+  background-color: $primary-light;
+  color: $primary-dark;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+  margin-right: 6px;
+}

@@ -1,0 +1,99 @@
+<div class="genero-form-container">
+  <!-- Mensaje de error general -->
+  <div *ngIf="mensaje" class="form-error-message">
+    <div class="error-content">
+      <mat-icon>error</mat-icon>
+      <span>{{ mensaje }}</span>
+    </div>
+    <button mat-icon-button (click)="mensaje = ''">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Título -->
+  <div class="form-title-container">
+    <mat-icon>category</mat-icon>
+    <h1>Nuevo Género</h1>
+  </div>
+
+  <!-- Formulario -->
+  <form (ngSubmit)="guardarGenero()" class="genero-form" (input)="onInputChange()">
+    <!-- Campo Nombre -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Nombre del Género*</mat-label>
+      <input matInput 
+             [(ngModel)]="genero.nombreGenero" 
+             name="nombreGenero" 
+             required
+             placeholder="Ej: Ciencia Ficción"
+             autocomplete="off"
+             (blur)="validarNombre()"
+             (input)="onInputChange(); validarNombre()"
+             (keypress)="soloLetras($event)"
+             [class.mat-form-field-invalid]="nombreValido === false">
+      <mat-icon matPrefix>local_offer</mat-icon>
+      <mat-hint>Solo letras y espacios (3-50 caracteres)</mat-hint>
+      <mat-error *ngIf="nombreValido === false">
+        <div *ngIf="!nombrePattern.test(genero.nombreGenero)">
+          ❌ Formato inválido. Solo se permiten letras y espacios
+        </div>
+        <div *ngIf="nombrePattern.test(genero.nombreGenero) && genero.nombreGenero.length < 3">
+          ❌ El nombre debe tener al menos <strong>3 caracteres</strong>
+        </div>
+        <div *ngIf="nombrePattern.test(genero.nombreGenero) && genero.nombreGenero.length > 50">
+          ❌ El nombre no puede exceder <strong>50 caracteres</strong>
+        </div>
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Descripción -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Descripción*</mat-label>
+      <textarea matInput 
+                [(ngModel)]="genero.descripcion" 
+                name="descripcion" 
+                required
+                placeholder="Ej: Género que explora conceptos científicos y tecnológicos..."
+                autocomplete="off"
+                rows="4"
+                (blur)="validarDescripcion()"
+                (input)="onInputChange(); validarDescripcion()"
+                [class.mat-form-field-invalid]="descripcionValida === false">
+      </textarea>
+      <mat-icon matPrefix>description</mat-icon>
+      <mat-hint>Descripción del género (10-200 caracteres)</mat-hint>
+      <mat-error *ngIf="descripcionValida === false">
+        <div *ngIf="!descripcionPattern.test(genero.descripcion)">
+          ❌ Caracteres no permitidos en la descripción
+        </div>
+        <div *ngIf="descripcionPattern.test(genero.descripcion) && genero.descripcion.length < 10">
+          ❌ La descripción debe tener al menos <strong>10 caracteres</strong>
+        </div>
+        <div *ngIf="descripcionPattern.test(genero.descripcion) && genero.descripcion.length > 200">
+          ❌ La descripción no puede exceder <strong>200 caracteres</strong>
+        </div>
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Nota -->
+    <div class="form-note">
+      <mat-icon>info</mat-icon>
+      <span>Los campos marcados con * son obligatorios</span>
+    </div>
+
+    <!-- Botones -->
+    <div class="form-actions">
+      <button mat-stroked-button type="button" color="primary" 
+              routerLink="/genero/listar" (click)="canDeactivate()">
+        <mat-icon>arrow_back</mat-icon>
+        Volver al Listado
+      </button>
+      <button mat-raised-button type="submit" color="primary" 
+              [disabled]="!nombreValido || !descripcionValida || cargando">
+        <mat-icon>save</mat-icon>
+        <span *ngIf="!cargando">Guardar Género</span>
+        <mat-spinner *ngIf="cargando" diameter="20" strokeWidth="3"></mat-spinner>
+      </button>
+    </div>
+  </form>
+</div>

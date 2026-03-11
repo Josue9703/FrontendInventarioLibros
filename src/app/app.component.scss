@@ -1,0 +1,339 @@
+/* RESET COMPLETO PARA OCUPAR TODO EL ESPACIO */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+}
+
+/* CONTENEDOR PRINCIPAL QUE OCUPE EL 100% */
+.sidenav-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  background: #f8f9fa;
+}
+
+/* BARRA LATERAL CON ANCHO FIJO */
+.sidenav {
+  width: 280px;
+  min-width: 280px;
+  background: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden !important;
+  border-radius: 0 !important;
+  
+  @media (max-width: 768px) {
+    width: 100%;
+    max-width: 300px;
+    min-width: unset;
+  }
+}
+
+.sidenav-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* TOOLBAR DEL SIDENAV */
+.sidenav-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 64px;
+  min-height: 64px !important;
+  background: linear-gradient(135deg, #3f51b5 0%, #303f9f 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 0;
+  border-radius: 0 !important;
+  
+  .sidenav-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: white;
+    margin: 0;
+  }
+  
+  .close-btn {
+    display: none;
+    color: white;
+    
+    @media (max-width: 768px) {
+      display: block;
+    }
+  }
+}
+
+/* TOOLBAR PRINCIPAL */
+.main-toolbar {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  height: 64px;
+  min-height: 64px !important;
+  background: linear-gradient(135deg, #3f51b5 0%, #303f9f 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 0;
+  border-radius: 0 !important;
+  box-sizing: border-box;
+  
+  .menu-btn {
+    margin-right: 20px;
+    color: white;
+    
+    @media (min-width: 769px) {
+      display: none;
+    }
+  }
+  
+  .toolbar-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: white;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    
+    @media (max-width: 768px) {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+/* CONTENIDO PRINCIPAL QUE OCUPE TODO EL ESPACIO */
+.mat-sidenav-content {
+  flex: 1;
+  min-width: 0;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+}
+
+/* CONTENEDOR DEL CONTENIDO EXPANDIBLE */
+.content {
+  flex: 1;
+  padding: 24px;
+  margin: 0;
+  overflow: auto;
+  width: 100%;
+  box-sizing: border-box;
+  
+  @media (max-width: 1024px) {
+    padding: 20px;
+  }
+  
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 12px;
+  }
+}
+
+/* CONTENEDOR PARA PANTALLAS GRANDES */
+.max-width-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  @media (min-width: 1400px) {
+    max-width: 1400px;
+  }
+  
+  @media (min-width: 1600px) {
+    max-width: 1600px;
+  }
+  
+  @media (min-width: 1920px) {
+    max-width: 1800px;
+  }
+  
+  @media (min-width: 2560px) {
+    max-width: 2000px;
+  }
+}
+
+/* LISTA DE NAVEGACIÓN */
+.nav-list {
+  flex: 1;
+  padding: 16px 12px;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+  
+  &::-webkit-scrollbar {
+    display: none !important;
+  }
+  
+  scrollbar-width: none !important;
+}
+
+/* CONTENEDOR DE PANELES */
+.menu-panels-container {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+  
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #d1d1d1;
+    border-radius: 2px;
+  }
+}
+
+/* PANELES DEL MENÚ */
+.menu-panel {
+  margin: 8px 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  background: #fafafa;
+  overflow: hidden;
+  border-radius: 9px !important;
+  
+  &:hover {
+    box-shadow: 0 2px 6px rgba(63, 81, 181, 0.15);
+  }
+}
+
+.panel-header {
+  padding: 0 16px;
+  height: 48px;
+  min-height: 48px !important;
+  border-radius: 0 !important;
+  
+  .panel-title {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+  
+  .panel-icon {
+    margin-right: 12px;
+    color: #3f51b5;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+  
+  .panel-text {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.95rem;
+  }
+}
+
+/* ITEMS DE NAVEGACIÓN */
+.nav-item {
+  padding: 12px 16px !important;
+  margin: 4px 0;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  min-height: 48px !important;
+  border-radius: 9px !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(63, 81, 181, 0.1) 0%, rgba(63, 81, 181, 0.05) 100%);
+    transform: translateX(4px);
+  }
+  
+  .item-icon {
+    color: #3f51b5;
+    margin-right: 12px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+  
+  .menu-item-text {
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 500;
+  }
+}
+
+/* ESTADOS ACTIVOS */
+.router-link-active {
+  background: linear-gradient(135deg, #3f51b5 0%, #5c6bc0 100%) !important;
+  
+  .item-icon, .menu-item-text {
+    color: white !important;
+  }
+}
+
+/* RESPONSIVE MEJORADO */
+@media (max-width: 768px) {
+  .sidenav {
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.2);
+  }
+  
+  .sidenav-toolbar {
+    padding: 0 16px;
+    
+    .sidenav-title {
+      font-size: 1rem;
+    }
+  }
+  
+  .main-toolbar {
+    padding: 0 20px;
+    
+    .toolbar-title {
+      font-size: 1.1rem;
+    }
+  }
+  
+  .nav-list {
+    padding: 12px 8px;
+  }
+  
+  .menu-panel {
+    margin: 6px 0;
+  }
+  
+  .nav-item {
+    padding: 10px 12px !important;
+  }
+}
+
+/* UTILITARIOS PARA ANCHO COMPLETO */
+.full-width {
+  width: 100%;
+}
+
+/* GARANTIZAR COMPATIBILIDAD */
+.mat-drawer-inner-container {
+  overflow: hidden !important;
+}
+
+mat-expansion-panel, mat-list-item, mat-toolbar {
+  margin: 0;
+  padding: 0;
+}
+
+.mat-content {
+  margin: 0 !important;
+  padding: 0 !important;
+}
